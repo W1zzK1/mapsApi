@@ -1,0 +1,13 @@
+{
+  "id": "boundary-land-level-2",
+  "type": "line",
+  "source": "openmaptiles",
+  "source-layer": "boundary",
+  "filter": ["all", ["!=", "maritime", 1], ["!=", "disputed", 1]],
+  "layout": {
+    "line-cap": "round",
+    "line-join": "round",
+    "visibility": "visible"
+  },
+  "compress": "gzip"
+}

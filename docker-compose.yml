@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  tilemaker:
+    image: ghcr.io/systemed/tilemaker:master
+    container_name: tilemaker
+    volumes:
+      - ./data:/data
+    command: [
+#      "--config", "/data/tilemakerConfig.json",
+      "--input", "/data/osm/kaliningrad-251103.osm.pbf",
+      "--output", "/data/tiles/kaliningrad.mbtiles",
+
+#      "--input", "/data/osm/crimean-fed-district-251103.osm.pbf",
+#      "--output", "/data/tiles/crimean.mbtiles",
+      "--store", "/data/tiles/tmpl"
+    ]
+#    restart: on-failure
+
+  mbtileserver:
+    image: ghcr.io/consbio/mbtileserver:latest
+    ports:
+      - "8081:8000"
+    volumes:
+      - ./data/tiles:/tilesets:rw
+    working_dir: /tilesets
+    command: [
+#      "--basemap-style-url",
+#      "https://tiles.stadiamaps.com/styles/alidade_smooth_dark.json?api_key=af05ce8d-0ff6-489c-ac20-c18381401bd9",
+      "--dir", "/tilesets", "--port", "8000", "--verbose" ]

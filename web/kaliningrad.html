@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kaliningrad Vector Map</title>
+    <script src='https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js'></script>
+    <link href='https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css' rel='stylesheet' />
+    <style>#map { height: 100vh; }</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+    const map = new maplibregl.Map({
+        container: 'map',
+        style: {
+            version: 8,
+            sources: {
+                'kaliningrad': {
+                    type: 'vector',
+                    tiles: ['http://localhost:8081/services/kaliningrad/tiles/{z}/{x}/{y}.pbf'],
+                    minzoom: 0,
+                    maxzoom: 14
+                }
+            },
+            layers: [
+                // Фон
+                {
+                    id: 'background',
+                    type: 'background',
+                    paint: {'background-color': '#f8f4f0'}
+                },
+                // Вода
+                {
+                    id: 'water',
+                    type: 'fill',
+                    source: 'kaliningrad',
+                    'source-layer': 'water',
+                    paint: {'fill-color': '#052aed'}
+                },
+                // Дороги
+                {
+                    id: 'roads',
+                    type: 'line',
+                    source: 'kaliningrad',
+                    'source-layer': 'transportation',
+                    paint: {
+                        'line-color': '#020202',
+                        'line-width': 2
+                    }
+                },
+                // Здания
+                {
+                    id: 'buildings',
+                    type: 'fill',
+                    source: 'kaliningrad',
+                    'source-layer': 'building',
+                    paint: {'fill-color': '#ea7d10'}
+                }
+            ]
+        },
+        center: [20.507, 54.710],
+        zoom: 12
+    });
+</script>
+</body>
+</html>
